@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.db
+.env
+secrets/*
+!secrets/.gitkeep
+instance/
+.pytest_cache/
+dist/
+build/
