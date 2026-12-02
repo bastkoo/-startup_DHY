@@ -7,14 +7,16 @@ load_dotenv()
 class BaseConfig:
     """Base configuration shared across all environments."""
     SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key-change-in-production")
+    # Load the Neon connection string from .env.
+    SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True}
     JSON_SORT_KEYS = False
 
 
 class DevelopmentConfig(BaseConfig):
     """Development environment configuration."""
     DEBUG = True
-    SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL", "sqlite:///dev.db")
 
 
 class TestingConfig(BaseConfig):
@@ -26,7 +28,6 @@ class TestingConfig(BaseConfig):
 class ProductionConfig(BaseConfig):
     """Production environment configuration."""
     DEBUG = False
-    SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL")
 
 
 config_by_name = {
