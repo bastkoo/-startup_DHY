@@ -19,7 +19,7 @@ export default function Orders({ admin = false, query = '' }) {
       <div className="transaction-list">{resource.data.items.map((order) => <TransactionCard key={order.id}
         href={detailHref(admin ? 'manage-order' : 'order', order.id, query)} code={`Đơn #${order.id}`}
         name={order.recipient_name || 'Đơn cũ chưa lưu người nhận'} meta={[dateTime(order.created_at), order.recipient_phone].filter(Boolean).join(' · ')}
-        quantity={`${order.item_count} vòng`} statusLabel={order.status_label} statusValue={order.status}
+        quantity={`${order.item_count} vòng`} statusLabel={order.status_label} statusValue={order.status} environment={order.sepay?.payment?.environment || order.sepay?.environment}
         paymentText={order.paid ? 'Đã thanh toán' : 'Chưa thanh toán'} total={order.total} note={order.shipping_fee === null ? 'Chưa gồm phí giao hàng' : ''} />)}</div>
       <Pagination data={resource.data} onChange={(page) => { window.location.hash = listHref(route, query, page) }} />
     </> : !resource.error ? <section className="panel"><Empty title={filtered ? 'Không tìm thấy đơn phù hợp' : 'Chưa có đơn hàng'} action={filtered ? <a className="button secondary" href={`#/${route}`}>Xóa bộ lọc</a> : null}>{filtered ? 'Thử từ khóa khác hoặc thay đổi bộ lọc trạng thái.' : admin ? 'Đơn mới sẽ hiển thị khi khách xác nhận đặt hàng.' : 'Chọn vòng, thêm vào giỏ và xác nhận đặt hàng để bắt đầu.'}</Empty></section> : null}

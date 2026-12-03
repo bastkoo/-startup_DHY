@@ -12,6 +12,7 @@ export default function Checkout({ user, onCartChange }) {
   const addresses = useResource('/account/addresses')
   const guest = useGuestCart()
   const [addressId, setAddressId] = useState('')
+  const [paymentMethod, setPaymentMethod] = useState('cod')
   const [busy, setBusy] = useState(false)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
@@ -55,15 +56,15 @@ export default function Checkout({ user, onCartChange }) {
           <section className="panel checkout-section"><div className="checkout-section-heading"><h2><span>2</span>Ghi chú đơn hàng</h2></div><label className="sr-only" htmlFor="order-note">Ghi chú cho đơn hàng</label><textarea id="order-note" name="note" rows="3" maxLength={2000} placeholder="Lưu ý khi nhận hàng, thời gian liên hệ…" /><p className="form-help">Không bắt buộc, tối đa 2.000 ký tự.</p></section>
           <section className="panel checkout-section"><div className="checkout-section-heading"><h2><span>3</span>Sản phẩm đã chọn</h2><span className="muted">{cart.quantity} vòng</span></div><OrderItems items={items} /></section>
           <section className="panel checkout-section"><div className="checkout-section-heading"><h2><span>4</span>Phương thức thanh toán</h2></div>
-            <label className="checkout-payment selected"><input type="radio" name="payment_method" value="cod" defaultChecked /><span><strong>Thanh toán khi nhận hàng</strong><small>Thanh toán tiền hàng khi nhận được đơn.</small></span><Icon name="money" size={24} /></label>
-            <label className="checkout-payment unavailable"><input type="radio" name="payment_method" value="qr" disabled /><span><strong>Thanh toán QR <small className="status">Chưa tích hợp</small></strong><small>Phương thức này chưa khả dụng ở bước hiện tại.</small></span><Icon name="qr" size={24} /></label>
+            <label className={`checkout-payment ${paymentMethod === 'cod' ? 'selected' : ''}`}><input type="radio" name="payment_method" value="cod" checked={paymentMethod === 'cod'} onChange={() => setPaymentMethod('cod')} /><span><strong>Thanh toán khi nhận hàng</strong><small>Thanh toán tiền hàng khi nhận được đơn.</small></span><Icon name="money" size={24} /></label>
+            <label className={`checkout-payment ${paymentMethod === 'qr' ? 'selected' : ''} ${!preview.data.sepay?.enabled || cart.total <= 0 ? 'unavailable' : ''}`}><input type="radio" name="payment_method" value="qr" checked={paymentMethod === 'qr'} onChange={() => setPaymentMethod('qr')} disabled={!preview.data.sepay?.enabled || cart.total <= 0} /><span><strong>Thanh toán QR qua SePay</strong><small>{preview.data.sepay?.enabled ? `${preview.data.sepay.environment === 'sandbox' ? 'Sandbox · Thử nghiệm, không thu tiền thật. ' : ''}Thanh toán sau khi quản lý chốt phí giao hàng.` : 'Thanh toán SePay hiện chưa khả dụng.'}</small></span><Icon name="qr" size={24} /></label>
           </section>
         </fieldset></div>
         <OrderSummary data={{ ...cart, shipping_fee: null }}><Notice message={error} />
           {pending && !busy ? <p className="order-submit-note" role="status">Chưa xác nhận được kết quả đặt hàng. Bấm thử lại để kiểm tra cùng đơn này.</p> : null}
           <button className="button checkout-submit" disabled={busy || preview.loading || !chosen || Boolean(guest.quantity)}><Icon name="orders" size={19} />{busy ? 'Đang đặt hàng…' : pending ? 'Thử lại đặt hàng' : 'Xác nhận đặt hàng'}</button>
           {error && !pending ? <button type="button" className="text-button" disabled={preview.loading} onClick={preview.reload}>Tải lại sản phẩm và tổng tiền</button> : null}
-          <p className="order-submit-note">Đơn sẽ được tạo với phương thức thanh toán khi nhận hàng. Bạn có thể hủy khi đơn chưa bắt đầu giao và chưa thanh toán.</p>
+          <p className="order-submit-note">{paymentMethod === 'qr' ? 'Sau khi quản lý xác nhận phí giao hàng, mở chi tiết đơn để thanh toán qua SePay.' : 'Thanh toán khi nhận hàng.'} Bạn có thể hủy khi đơn chưa bắt đầu giao và chưa thanh toán.</p>
         </OrderSummary>
       </div>
     </form> : !preview.error ? <section className="panel"><Empty title="Giỏ hàng đang trống" action={<a className="button" href="#/home?section=products">Chọn vòng tay</a>}>Nếu bạn vừa đặt hàng, hãy xem trong <a className="text-button" href="#/my-orders">Đơn hàng của tôi</a>.</Empty></section> : null}

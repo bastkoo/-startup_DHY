@@ -1,0 +1,22 @@
+.sepay-payment { padding-block: 24px; }
+.sepay-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.sepay-heading h2 { font-size: 19px; }
+.sepay-heading svg { color: var(--color-primary-strong); }
+.sepay-sandbox { display: inline-block; padding: 8px 12px; background: var(--color-cream); color: var(--color-warning); border-radius: var(--radius-sm); font-size: 13px; line-height: 1.7; }
+.sepay-live { display: inline-block; color: var(--color-primary-strong); font-weight: 600; font-size: 13px; }
+.sepay-reference { overflow-wrap: anywhere; font-size: 13px; margin-block: 16px; }
+.sepay-reference span { display: block; margin-top: 8px; }
+.sepay-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 20px; }
+.sepay-note { color: var(--color-muted); font-size: 13px; line-height: 1.8; }
+.sepay-admin-list { display: grid; gap: 20px; }
+.sepay-admin-item { padding: 26px; }
+.sepay-admin-title { display: flex; justify-content: space-between; gap: 20px; }
+.sepay-admin-title > div { min-width: 0; }
+.sepay-admin-title h2 { overflow-wrap: anywhere; font-size: 17px; }
+.sepay-admin-title p { color: var(--color-muted); font-size: 13px; margin-top: 8px; }
+.sepay-admin-title > strong { flex-shrink: 0; font-size: 21px; font-variant-numeric: tabular-nums; }
+.sepay-admin-badges { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-block: 20px; }
+.sepay-admin-item details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--color-primary-strong); font-size: 14px; }
+.sepay-receipt { display: grid; gap: 8px; padding-block: 16px; border-bottom: 1px solid var(--color-border); font-size: 13px; overflow-wrap: anywhere; }
+.sepay-receipt span { color: var(--color-muted); }
+@media (max-width: 600px) { .sepay-admin-item { padding: 20px 16px; } .sepay-admin-title { flex-wrap: wrap; } .sepay-actions .button { width: 100%; } }

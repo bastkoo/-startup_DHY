@@ -10,6 +10,7 @@ import Icon from '../components/Icon'
 import { dateTime } from '../format'
 import { listHref } from '../transactionLinks'
 import OrderUsageQrs from '../components/OrderUsageQrs'
+import SePayPayment from '../components/SePayPayment'
 
 export default function OrderDetail({ id, admin = false, listQuery = '' }) {
   const resource = useResource(`/${admin ? 'admin' : 'account'}/orders/${id}`, 0, { keepPreviousData: true })
@@ -52,7 +53,7 @@ export default function OrderDetail({ id, admin = false, listQuery = '' }) {
       </section>
       <section className="order-products-section"><div className="order-products-heading"><h2>Danh sách sản phẩm</h2><span>{order.items.length} mẫu · {order.item_count} vòng</span></div><div className="panel"><OrderItems items={order.items} /></div></section>
       </div>
-      <OrderSummary data={order} showPayment />
+      <OrderSummary data={order} showPayment>{!admin && order.payment_method === 'sepay' ? <SePayPayment key={`${order.total}-${order.shipping_fee}-${order.paid}-${order.status}`} kind="order" id={id} total={order.total} onUpdated={reload} /> : admin && order.payment_method === 'sepay' ? <a className="button secondary" href={`#/sepay-payments?q=${order.id}`}>Đối chiếu SePay</a> : null}</OrderSummary>
     </div> : null}
     {confirmCancel ? <Confirm title="Hủy đơn hàng?" busy={busy} error={actionError} onClose={() => setConfirmCancel(false)} onConfirm={cancel}>Đơn #{id} sẽ được hủy. Giỏ hàng không tự khôi phục; bạn có thể chọn lại sản phẩm nếu muốn đặt đơn mới.</Confirm> : null}
   </>

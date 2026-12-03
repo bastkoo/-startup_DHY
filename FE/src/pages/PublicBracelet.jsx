@@ -31,7 +31,7 @@ export default function PublicBracelet({ token }) {
   }, [token, retry])
   const profile = state.data
   return <div className="emergency-page">
-    <header className="emergency-header"><img src={logo} width="105" height="70" alt="Safety within reach" /><span><Icon name="heart" size={17} />Thông tin khẩn cấp</span></header>
+    <header className="emergency-header"><a href="#/home" aria-label="Safety within reach — Về trang chủ"><img src={logo} width="105" height="70" alt="Safety within reach" /></a><span><Icon name="heart" size={17} />Thông tin khẩn cấp</span></header>
     <main className="emergency-main">
       {state.loading ? <Loading /> : state.unavailable ? <Empty title="Liên kết vòng không khả dụng">Vòng có thể đã hết hạn, tạm tắt chia sẻ hoặc liên kết đã được thay đổi. Vui lòng liên hệ chủ vòng.</Empty> : state.error ? <Notice message={state.error} retry={() => { setState({ loading: true, data: null, error: '' }); setRetry((value) => value + 1) }} /> : profile ? <>
         <section className="emergency-person"><span className="emergency-symbol"><Icon name="users" size={28} /></span><div><h1>{profile.wearer_name}</h1><p>Thông tin của người đeo vòng. Nếu cần hỗ trợ, vui lòng xem các lưu ý và liên hệ người thân bên dưới.</p></div></section>
