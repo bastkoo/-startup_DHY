@@ -14,6 +14,8 @@ def create_app(config_name=None):
 
     app = Flask(__name__)
     app.config.from_object(config_by_name.get(config_name, config_by_name["development"]))
+    from app.services.sepay_gateway import load_config
+    load_config(app)
 
     # Initialize extensions
     db.init_app(app)

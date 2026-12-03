@@ -35,3 +35,4 @@ class HoaDonMuaVong(db.Model):
 
     nguoi_dung = db.relationship("NguoiDung", back_populates="hoa_don")
     chi_tiet = db.relationship("ChiTietHoaDon", back_populates="hoa_don")
+    thanh_toan_sepay = db.relationship('ThanhToanSePay', back_populates='hoa_don', uselist=False)

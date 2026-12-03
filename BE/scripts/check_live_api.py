@@ -41,6 +41,7 @@ def main():
 
     check('/health')
     check('/health/ready')
+    check('/payments/sepay/status')
     if args.phone:
         login = check('/auth/login', {'phone': args.phone})
         if login and login.get('token'):
@@ -49,7 +50,7 @@ def main():
             check('/account/usages', token=token)
             check('/account/cart', token=token)
             if login.get('user', {}).get('role') == 1:
-                for path in ('/admin/orders', '/admin/renewals', '/admin/dashboard'):
+                for path in ('/admin/orders', '/admin/renewals', '/admin/dashboard', '/admin/payments/sepay'):
                     check(path, token=token)
                 for section in ('blood-groups', 'conditions', 'medications'):
                     listing = check('/admin/medical-reviews?section=' + section, token=token)

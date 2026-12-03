@@ -61,6 +61,8 @@ def confirm(renewal_id):
     if body().get('paid') is not True:
         abort(400, description='Chỉ xác nhận khi đã thực sự thu đủ tiền gia hạn.')
     row = db.first_or_404(db.select(HoaDonGiaHan).where(HoaDonGiaHan.MaGiaHan == renewal_id).with_for_update())
+    if row.thanh_toan_sepay:
+        abort(409, description='Yêu cầu đã khởi tạo SePay. Hãy đối chiếu bằng API SePay, không xác nhận thu tiền thủ công.')
     confirm_payment(row)
     save_changes()
     return jsonify(renewal_json(row))

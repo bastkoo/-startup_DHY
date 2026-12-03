@@ -1,8 +1,9 @@
 from datetime import datetime, timedelta, timezone
 
 from app.extensions import db
-from app.models import HoaDonGiaHan, HoaDonMuaVong, NguoiDung, Vong
+from app.models import HoaDonGiaHan, HoaDonMuaVong, NguoiDung, Vong, ThanhToanSePay
 from app.services.admin_service import user_json
+from app.services.payment_service import real_revenue_condition
 
 VN_TIMEZONE = timezone(timedelta(hours=7))
 
@@ -16,11 +17,11 @@ def dashboard_data():
     start_year, start_month = months[0]
     start = datetime(start_year, start_month + 1, 1, tzinfo=VN_TIMEZONE)
     for model, date_column, field in (
-        (HoaDonMuaVong, HoaDonMuaVong.NgayTao, "sales"),
+        (HoaDonMuaVong, db.func.coalesce(db.select(ThanhToanSePay.NgayThanhToan).where(ThanhToanSePay.MaHoaDon == HoaDonMuaVong.MaHoaDon).scalar_subquery(), HoaDonMuaVong.NgayTao), "sales"),
         (HoaDonGiaHan, db.func.coalesce(HoaDonGiaHan.NgayThanhToan, HoaDonGiaHan.NgayBatDau), "renewals"),
     ):
         rows = db.session.execute(db.select(date_column, model.ThanhTien).where(
-            model.TrangThaiThanhToan.is_(True), date_column >= start, date_column <= today))
+            model.TrangThaiThanhToan.is_(True), real_revenue_condition(model), date_column >= start, date_column <= today))
         for date, amount in rows:
             if date.tzinfo is None:
                 date = date.replace(tzinfo=timezone.utc)
@@ -33,7 +34,7 @@ def dashboard_data():
 
     def paid_sum(model):
         return db.session.scalar(db.select(db.func.coalesce(db.func.sum(model.ThanhTien), 0))
-                                 .where(model.TrangThaiThanhToan.is_(True)))
+                                 .where(model.TrangThaiThanhToan.is_(True), real_revenue_condition(model)))
 
     current = buckets[today.strftime("%Y-%m")]
     return {

@@ -13,6 +13,8 @@ from app.services.admin_service import text, phone_number
 from app.services.customer_service import integer, optional_text, boolean
 from app.services.cart_service import get_cart, cart_json
 from app.services.usage_service import activate_delivered_order
+from app.services.payment_service import payment_info
+from app.services.sepay_gateway import capabilities
 
 ORDER_STATUSES = {0: "Chờ xác nhận", 1: "Đang xử lý", 2: "Đang giao", 3: "Đã giao", 4: "Đã hủy", 5: "Không hoàn tất"}
 TRANSITIONS = {0: (1, 4), 1: (2, 4), 2: (3,), 3: (), 4: (), 5: ()}
@@ -39,11 +41,11 @@ def checkout_preview():
         abort(400, description="Giá trị giỏ hàng vượt phạm vi cho phép. Vui lòng giảm số lượng và thử lại.")
     return {"cart": cart, "quote_id": cart_fingerprint(cart), "shipping_fee": None,
             "payment_methods": [{"id": "cod", "label": "Thanh toán khi nhận hàng", "available": True},
-                                {"id": "qr", "label": "Thanh toán QR", "available": False}]}
+                                {"id": "qr", "label": "Thanh toán SePay", "available": capabilities()['enabled'] and cart['total'] > 0}], 'sepay': capabilities()}
 
 
 def order_query(admin=False):
-    statement = db.select(HoaDonMuaVong).options(selectinload(HoaDonMuaVong.chi_tiet).selectinload(ChiTietHoaDon.vong))
+    statement = db.select(HoaDonMuaVong).options(selectinload(HoaDonMuaVong.chi_tiet).selectinload(ChiTietHoaDon.vong), selectinload(HoaDonMuaVong.thanh_toan_sepay))
     if not admin:
         statement = statement.where(HoaDonMuaVong.MaNguoiDung == g.current_user.MaNguoiDung)
     return statement
@@ -61,8 +63,9 @@ def order_json(order, detail=True):
     summary = {"id": order.MaHoaDon, "created_at": iso(order.NgayTao), "status": status,
                "recipient_name": order.TenNguoiNhan, "recipient_phone": order.SDTNguoiNhan,
                "status_label": ORDER_STATUSES.get(status, "Chưa xác định"), "paid": order.TrangThaiThanhToan,
-               "payment_method": "cod" if order.HinhThucThanhToan == "COD" else order.HinhThucThanhToan,
-               "payment_label": "Thanh toán khi nhận hàng" if order.HinhThucThanhToan == "COD" else order.HinhThucThanhToan,
+               "payment_method": "cod" if order.HinhThucThanhToan == "COD" else 'sepay' if order.HinhThucThanhToan == 'SEPAY' else order.HinhThucThanhToan,
+               "payment_label": "Thanh toán khi nhận hàng" if order.HinhThucThanhToan == "COD" else 'Thanh toán SePay' if order.HinhThucThanhToan == 'SEPAY' else order.HinhThucThanhToan,
+               'sepay': payment_info(order, 'order') if order.HinhThucThanhToan == 'SEPAY' else None,
                "total": order.ThanhTien, "shipping_fee": order.PhiVanChuyen,
                "has_checkout_snapshot": order.TongTienHang is not None,
                "can_cancel": status in (0, 1) and not order.TrangThaiThanhToan,
@@ -100,15 +103,16 @@ def create_order(data):
     recipient_name = text(data, "recipient_name", "Tên người nhận")
     recipient_phone = phone_number({"phone": data.get("recipient_phone")})
     note = optional_text(data, "note", 2000)
-    if data.get("payment_method") != "cod":
-        abort(400, description="Thanh toán QR chưa tích hợp. Vui lòng chọn thanh toán khi nhận hàng.")
+    method = data.get('payment_method')
+    if method not in ('cod', 'qr') or (method == 'qr' and not capabilities()['enabled']):
+        abort(400, description="Thanh toán SePay chưa khả dụng. Vui lòng chọn thanh toán khi nhận hàng.")
     quote_id = text(data, "quote_id", "Mã xác nhận giỏ hàng", 64)
     try:
         request_id = str(uuid.UUID(data.get("request_id", "")))
     except (TypeError, ValueError, AttributeError):
         abort(400, description="Mã yêu cầu đặt hàng không hợp lệ.")
     fingerprint = digest({"address_id": address_id, "name": recipient_name, "phone": recipient_phone,
-                          "note": note, "payment_method": "cod", "quote_id": quote_id})
+                          "note": note, "payment_method": method, "quote_id": quote_id})
     cart = get_cart(lock=True)
     existing = db.session.scalar(db.select(HoaDonMuaVong).where(HoaDonMuaVong.MaYeuCau == request_id))
     if existing:
@@ -129,8 +133,10 @@ def create_order(data):
         abort(409, description="Giỏ hàng đang trống. Hãy thêm sản phẩm trước khi đặt hàng.")
     if quote_id != cart_fingerprint(current):
         abort(409, description="Giỏ hàng, giá hoặc ưu đãi vừa thay đổi. Tải lại phần xác nhận và kiểm tra tổng tiền trước khi đặt hàng.")
+    if method == 'qr' and current['total'] <= 0:
+        abort(400, description='Đơn không có tiền hàng, vui lòng chọn thanh toán khi nhận hàng để quản lý xác nhận chi phí.')
     now = datetime.now(timezone.utc)
-    order = HoaDonMuaVong(MaNguoiDung=g.current_user.MaNguoiDung, TrangThai=0, HinhThucThanhToan="COD",
+    order = HoaDonMuaVong(MaNguoiDung=g.current_user.MaNguoiDung, TrangThai=0, HinhThucThanhToan='SEPAY' if method == 'qr' else 'COD',
                           TrangThaiThanhToan=False, NgayTao=now, ThanhTien=current["total"],
                           TenNguoiNhan=recipient_name, SDTNguoiNhan=recipient_phone,
                           DiaChiNhanHang=f"{address.DiaChiCuThe}, {address.Phuong}, {address.Tinh}", GhiChu=note,
@@ -176,6 +182,8 @@ def update_order_status(order, data):
         if order.TrangThai not in (0, 1) or order.TrangThaiThanhToan:
             abort(409, description="Phí giao hàng chỉ được xác nhận trước khi giao và trước thanh toán.")
         fee = integer(data, "shipping_fee", "Phí giao hàng", 0, 1000000000)
+        if order.thanh_toan_sepay and fee != order.PhiVanChuyen:
+            abort(409, description='Đã khởi tạo thanh toán SePay, không thể đổi số tiền của hóa đơn này.')
         order.PhiVanChuyen = fee
         if order.TongTienHang is not None:
             order.ThanhTien = order.TongTienHang - (order.TienGiamGia or 0) + fee
@@ -183,6 +191,13 @@ def update_order_status(order, data):
             abort(409, description="Đơn cũ chưa có thông tin tính phí giao hàng. Cần kiểm tra riêng.")
     if status == 2 and order.PhiVanChuyen is None:
         abort(400, description="Vui lòng xác nhận phí giao hàng trước khi chuyển sang đang giao (nhập 0 nếu miễn phí).")
+    if order.HinhThucThanhToan == 'SEPAY':
+        if status == 1 and order.PhiVanChuyen is None:
+            abort(400, description='Đơn SePay cần xác nhận phí giao hàng khi duyệt để khách thanh toán đúng tổng tiền.')
+        if status in (2, 3) and not order.TrangThaiThanhToan:
+            abort(409, description='Cần xác nhận thanh toán SePay trước khi giao đơn.')
+        if status in (2, 3) and order.thanh_toan_sepay and order.thanh_toan_sepay.TrangThai != 'paid':
+            abort(409, description='Giao dịch SePay cần đối soát trước khi tiếp tục giao hàng.')
     now = datetime.now(timezone.utc)
     order.TrangThai = status
     if status == 1:

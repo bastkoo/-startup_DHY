@@ -26,3 +26,4 @@ class HoaDonGiaHan(db.Model):
     DongYMoChiaSe = db.Column(db.Boolean, nullable=False, default=False, server_default=db.false())
 
     su_dung_vong = db.relationship("SuDungVong", back_populates="gia_han")
+    thanh_toan_sepay = db.relationship('ThanhToanSePay', back_populates='gia_han', uselist=False)

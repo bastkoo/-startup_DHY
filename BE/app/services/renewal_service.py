@@ -9,6 +9,7 @@ from app.models import SuDungVong, HoaDonGiaHan, Vong
 from app.services.customer_service import integer
 from app.services.order_service import digest, iso
 from app.services.usage_service import add_calendar_months
+from app.services.payment_service import payment_info
 
 
 def own_usage(usage_id, lock=False):
@@ -58,7 +59,7 @@ def create_renewal(usage_id, data):
 
 
 def renewal_query(admin=False):
-    query = db.select(HoaDonGiaHan).join(SuDungVong).options(selectinload(HoaDonGiaHan.su_dung_vong))
+    query = db.select(HoaDonGiaHan).join(SuDungVong).options(selectinload(HoaDonGiaHan.su_dung_vong), selectinload(HoaDonGiaHan.thanh_toan_sepay))
     return query if admin else query.where(SuDungVong.MaNguoiDung == g.current_user.MaNguoiDung)
 
 
@@ -74,7 +75,7 @@ def renewal_json(row):
         projected_end = add_calendar_months(current if current.tzinfo else current.replace(tzinfo=timezone.utc), row.SoThangThanhToan)
     return {'id': row.MaGiaHan, 'usage_id': row.MaSuDung, 'wearer_name': row.su_dung_vong.TenNguoiDeo,
             'months': row.SoThangThanhToan, 'total': row.ThanhTien, 'unit_price': row.DonGia,
-            'paid': row.TrangThaiThanhToan, 'status': row.TrangThai, 'has_snapshot': row.DonGia is not None,
+            'paid': row.TrangThaiThanhToan, 'status': row.TrangThai, 'has_snapshot': row.DonGia is not None, 'sepay': payment_info(row, 'renewal'),
             'status_label': 'Đã thanh toán' if row.TrangThaiThanhToan else 'Đã hủy' if row.TrangThai == 4 else 'Chờ thanh toán',
             'created_at': iso(row.NgayTao), 'paid_at': iso(row.NgayThanhToan),
             'start_date': iso(row.NgayBatDau), 'end_date': iso(projected_end),
@@ -88,7 +89,7 @@ def confirm_payment(row):
         return
     if row.TrangThai != 0 or row.DonGia is None:
         abort(409, description='Yêu cầu này không thể xác nhận thanh toán.')
-    usage = db.first_or_404(db.select(SuDungVong).where(SuDungVong.MaSuDung == row.MaSuDung).with_for_update())
+    usage = db.first_or_404(db.select(SuDungVong).where(SuDungVong.MaSuDung == row.MaSuDung).with_for_update().execution_options(populate_existing=True))
     if not usage.NgayHetHan:
         abort(409, description='Vòng chưa có hạn sử dụng. Cần kiểm tra trước khi xác nhận.')
     start = usage.NgayHetHan if usage.NgayHetHan.tzinfo else usage.NgayHetHan.replace(tzinfo=timezone.utc)
