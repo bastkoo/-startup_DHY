@@ -1,0 +1,31 @@
+:root {
+  --color-white: #fff;
+  --color-primary: #32965d;
+  --color-primary-strong: #247a48;
+  --color-primary-hover: #1c633a;
+  --color-green-soft: #e8f5e9;
+  --color-mint-cream: #f1f7ed;
+  --color-cream: #faf8f0;
+  --color-background: #f8faf8;
+  --color-border: #e2e8e1;
+  --color-input-border: #bac7bc;
+  --color-text: #202c26;
+  --color-muted: #636e66;
+  --color-danger: #b42318;
+  --color-cart-badge: #d92d20;
+  --color-offer-primary: #b8422a;
+  --color-offer-ink: #74301f;
+  --color-offer-soft: #fff2eb;
+  --color-offer-border: #edc2b1;
+  --color-offer-shine: #ffffff24;
+  --color-danger-soft: #fff0ee;
+  --color-warning: #805500;
+  --color-info: #245d9c;
+  --color-bar-renewal: #adc9a8;
+  --color-backdrop: #202c2666;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --font-body: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  --content-max: 1280px;
+}

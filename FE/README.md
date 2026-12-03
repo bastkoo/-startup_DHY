@@ -1,4 +1,25 @@
-# React + Vite
+# Giao diện quản lý vòng tay
+
+Chạy API Flask ở cổng 5000, sau đó từ thư mục `FE`:
+
+```powershell
+npm install
+npm run dev
+```
+
+Mở địa chỉ Vite in ra trong terminal. Proxy `/api` đã trỏ tới `http://localhost:5000`. Có thể đổi base URL API bằng `VITE_API_BASE_URL` theo `.env.example`; không đặt thông tin bí mật Cloudinary vào frontend.
+
+Vai trò 0 và 1 đều truy cập trang chủ `#/home` sau đăng nhập. Khi đang đăng nhập để xem sản phẩm/giỏ hàng, người dùng được tiếp tục trang đó. Quản lý (vai trò 1) vào `#/dashboard` qua mục “Quản lý” trong menu avatar. Các trang quản trị: `#/bracelets`, `#/users`, `#/orders`, `#/renewals`. Hai trang cuối hiện thông báo chưa triển khai. Bộ lọc và phân trang được phản ánh trên URL.
+
+Trang vòng hỗ trợ tải tối đa 8 ảnh lên Cloudinary qua backend, chọn ảnh đại diện và gỡ ảnh. Biểu mẫu thêm/sửa mở trực tiếp trên trang; xóa và khóa tài khoản cần xác nhận. Token lưu trong sessionStorage của tab và được xóa khi đăng xuất.
+
+Kiểm tra: `npm run lint`, `npm run build`. Xem [hướng dẫn backend](../BE/README.md) để khởi tạo database, cấp quản lý hoặc chạy máy chủ UI kiểm thử tách biệt.
+
+## Thông tin template ban đầu
+
+Phần khách hàng mới mở mặc định ở `#/home`. Xem [mô tả trang khách hàng và API](../docs/customer-features.md) để dùng giỏ hàng, đăng ký, địa chỉ, hồ sơ từng vòng và cấu hình giảm giá.
+
+Khách chưa đăng nhập được dùng giỏ phiên tại `#/cart`. Khi đăng nhập, giỏ phiên tự gộp vào giỏ tài khoản; phiên chỉ được xóa sau khi server xác nhận thành công. Kiểm thử luồng này bằng `npm test` (Node test runner, không cần thêm dependency).
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 

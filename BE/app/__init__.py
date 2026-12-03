@@ -17,11 +17,15 @@ def create_app(config_name=None):
 
     # Initialize extensions
     db.init_app(app)
+    from app import models  # Register model metadata for migrations and queries.
     migrate.init_app(app, db)
     cors.init_app(app, resources={r"/api/*": {"origins": os.getenv("CORS_ORIGINS", "*")}})
 
     # Register routes and error handlers
     register_routes(app)
     register_error_handlers(app)
+
+    from app.commands import register_commands
+    register_commands(app)
 
     return app
