@@ -10,13 +10,14 @@ export function setToken(token) {
   else sessionStorage.removeItem(SESSION_KEY)
 }
 
-export async function api(path, { method = 'GET', data, formData, signal } = {}) {
+export async function api(path, { method = 'GET', data, formData, signal, anonymous = false } = {}) {
   let response
   try {
     response = await fetch(`${API_BASE}${path}`, {
       method, signal,
+      ...(anonymous ? { credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' } : {}),
       headers: { ...(data ? { 'Content-Type': 'application/json' } : {}),
-        ...(getToken() ? { Authorization: `Bearer ${getToken()}` } : {}) },
+        ...(!anonymous && getToken() ? { Authorization: `Bearer ${getToken()}` } : {}) },
       ...(formData ? { body: formData } : data ? { body: JSON.stringify(data) } : {}),
     })
   } catch (error) {
@@ -26,7 +27,7 @@ export async function api(path, { method = 'GET', data, formData, signal } = {})
   if (response.status === 204) return null
   const payload = await response.json().catch(() => ({}))
   if (!response.ok) {
-    if (response.status === 401 && !path.startsWith('/auth/login')) {
+    if (!anonymous && response.status === 401 && !path.startsWith('/auth/login')) {
       setToken(null)
       window.dispatchEvent(new Event('session-expired'))
     }

@@ -17,6 +17,6 @@ class NguoiDung(db.Model):
     DangHoatDong = db.Column(db.Boolean, nullable=False, default=False, server_default=db.false())
 
     dia_chi = db.relationship("DiaChi", back_populates="nguoi_dung")
-    su_dung_vong = db.relationship("SuDungVong", back_populates="nguoi_dung")
+    su_dung_vong = db.relationship("SuDungVong", back_populates="nguoi_dung", foreign_keys='SuDungVong.MaNguoiDung')
     hoa_don = db.relationship("HoaDonMuaVong", back_populates="nguoi_dung")
     gio_hang = db.relationship("GioHang", cascade="all, delete-orphan", uselist=False)

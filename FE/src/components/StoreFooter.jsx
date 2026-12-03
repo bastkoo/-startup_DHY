@@ -47,6 +47,12 @@ export default function StoreFooter({ user }) {
             <a href={accountLink('my-bracelets')}>Vòng & hồ sơ người đeo</a>
             <a href={accountLink('addresses')}>Địa chỉ của tôi</a>
           </nav>
+          <nav className="footer-link-group" aria-label="Hỗ trợ và chính sách">
+            <h3>Hỗ trợ & thông tin</h3>
+            <a href="#/privacy">Chính sách bảo mật</a>
+            <a href="#/guide">Hướng dẫn sử dụng</a>
+            <a href="#/faq">Câu hỏi thường gặp</a>
+          </nav>
         </div>
 
         <div className="footer-bottom">

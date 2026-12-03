@@ -17,7 +17,7 @@ def dashboard_data():
     start = datetime(start_year, start_month + 1, 1, tzinfo=VN_TIMEZONE)
     for model, date_column, field in (
         (HoaDonMuaVong, HoaDonMuaVong.NgayTao, "sales"),
-        (HoaDonGiaHan, HoaDonGiaHan.NgayBatDau, "renewals"),
+        (HoaDonGiaHan, db.func.coalesce(HoaDonGiaHan.NgayThanhToan, HoaDonGiaHan.NgayBatDau), "renewals"),
     ):
         rows = db.session.execute(db.select(date_column, model.ThanhTien).where(
             model.TrangThaiThanhToan.is_(True), date_column >= start, date_column <= today))

@@ -9,7 +9,7 @@ npm run dev
 
 Mở địa chỉ Vite in ra trong terminal. Proxy `/api` đã trỏ tới `http://localhost:5000`. Có thể đổi base URL API bằng `VITE_API_BASE_URL` theo `.env.example`; không đặt thông tin bí mật Cloudinary vào frontend.
 
-Vai trò 0 và 1 đều truy cập trang chủ `#/home` sau đăng nhập. Khi đang đăng nhập để xem sản phẩm/giỏ hàng, người dùng được tiếp tục trang đó. Quản lý (vai trò 1) vào `#/dashboard` qua mục “Quản lý” trong menu avatar. Các trang quản trị: `#/bracelets`, `#/users`, `#/orders`, `#/renewals`. Hai trang cuối hiện thông báo chưa triển khai. Bộ lọc và phân trang được phản ánh trên URL.
+Vai trò 0 và 1 đều truy cập trang chủ `#/home` sau đăng nhập. Khi đang đăng nhập để xem sản phẩm/giỏ hàng, người dùng được tiếp tục trang đó. Quản lý (vai trò 1) vào `#/dashboard` qua mục “Quản lý” trong menu avatar. Các trang quản trị: `#/bracelets`, `#/users`, `#/orders`, `#/renewals`. Trang orders xử lý đơn; trang renewals có yêu cầu gia hạn và xác nhận thu tiền để cộng hạn. Bộ lọc và phân trang được phản ánh trên URL.
 
 Trang vòng hỗ trợ tải tối đa 8 ảnh lên Cloudinary qua backend, chọn ảnh đại diện và gỡ ảnh. Biểu mẫu thêm/sửa mở trực tiếp trên trang; xóa và khóa tài khoản cần xác nhận. Token lưu trong sessionStorage của tab và được xóa khi đăng xuất.
 
@@ -35,3 +35,7 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the Oxlint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+
+Luồng Mua ngay/đặt hàng COD và theo dõi đơn: xem [hướng dẫn](../docs/checkout-orders.md).
+
+Duyệt nhanh, tìm kiếm/lọc đơn và mã QR từng vòng: xem [hướng dẫn](../docs/order-management-qr.md). QR PNG được sinh tại frontend; VITE_PUBLIC_APP_URL tùy chọn cố định địa chỉ website dùng trong mã.

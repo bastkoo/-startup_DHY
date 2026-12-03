@@ -6,7 +6,7 @@ export default function ProductCard({ product, busy, onAdd }) {
   const link = `#/product/${product.id}`
 
   return (
-    <article className="product-card product-card-compact">
+    <article className="product-card product-card-compact" data-reveal="lift">
       <a className="product-card-media" href={link} aria-label={`Xem ${product.name}`}>
         <ProductPhoto key={product.image_url} src={product.image_url} name={product.name} />
       </a>

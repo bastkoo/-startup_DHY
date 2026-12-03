@@ -8,12 +8,16 @@ Thẻ danh mục đã được rút gọn còn ảnh, tên, giá bán và nút g
 
 Menu avatar mở tới tài khoản, địa chỉ, vòng/hồ sơ và trang quản lý nếu có quyền. Biểu mẫu chỉnh sửa đặt trong trang; dialog chỉ dùng cho xác nhận xóa. Có loading, empty, lỗi/thử lại và disabled trong lúc lưu/upload.
 
+Dưới danh mục là phần giới thiệu hồ sơ riêng theo vòng, sơ đồ các mục thông tin, hướng dẫn 3 bước và FAQ dạng mở/đóng. Nội dung bám theo các chức năng đang có, không giả lập hồ sơ cá nhân hoặc quy trình thanh toán chưa triển khai. Hook useScrollReveal dùng IntersectionObserver để hiện từng khu vực/thẻ khi cuộn tới; theo dõi cả thẻ tải bất đồng bộ, chỉ chạy hiệu ứng một lần. Nội dung luôn hiển thị mặc định nếu trình duyệt không hỗ trợ hiệu ứng, và tắt chuyển động với prefers-reduced-motion.
+
 ## Đường dẫn React
 
 - `#/home`: banner, danh mục, tìm kiếm, phân trang, ưu đãi còn hiệu lực.
 - `#/product/:id`: nhiều ảnh, mô tả, giá, số lượng, thêm giỏ.
 - `#/login`: nhập điện thoại; số mới chuyển bước họ tên/năm sinh và tạo tài khoản.
 - `#/cart`: giỏ hàng đã lưu, sửa số lượng, gỡ sản phẩm, tổng tiền/giảm giá tính ở server.
+- `#/checkout`: xác nhận địa chỉ, người nhận, ghi chú và đặt hàng COD; QR chưa tích hợp.
+- `#/my-orders`, `#/order/:id`: lịch sử, chi tiết và theo dõi trạng thái đơn hàng.
 - `#/account`: cập nhật tên và năm sinh.
 - `#/addresses`: thêm/sửa/xóa địa chỉ, chọn tỉnh/phường qua API và đặt mặc định.
 - `#/my-bracelets`: chọn vòng của tài khoản và quản lý người liên hệ, bệnh/dị ứng, thuốc, nhóm máu.
@@ -33,7 +37,7 @@ Chương trình gồm tên, ngày bắt đầu/kết thúc và cờ bật/tắt.
 
 Thời gian theo ngày Việt Nam, gồm cả ngày bắt đầu và kết thúc. Tổng số vòng tính trên toàn bộ mẫu trong giỏ. Server chọn một phần trăm lớn nhất trong các mức đã đạt của các chương trình còn hiệu lực. Không cộng dồn; tiền giảm làm tròn tới đồng bằng Decimal ROUND_HALF_UP. Mọi giá đều lấy lại từ Vong, không tin giá/tổng tiền do frontend gửi.
 
-Đổi giá hoặc chương trình sẽ làm thay đổi tổng dự kiến khi tải lại giỏ. Chưa phát sinh đơn, hóa đơn hoặc thanh toán từ giỏ hàng.
+Đổi giá hoặc chương trình sẽ làm thay đổi tổng dự kiến khi tải lại giỏ. Nút Mua ngay mở bước xác nhận; chỉ khi khách xác nhận đặt hàng thì server tạo hóa đơn, chốt giá/giảm giá và xóa các dòng giỏ trong cùng giao dịch. COD chưa thanh toán khi tạo đơn; QR chưa tích hợp. Xem [luồng đặt hàng](checkout-orders.md) để biết API, trạng thái, phí giao hàng và điều kiện hủy.
 
 ## API mới
 

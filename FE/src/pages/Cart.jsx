@@ -68,8 +68,8 @@ export default function Cart({ user, onCartChange, cartVersion }) {
             <div className="cart-grand-total"><span>Tổng dự kiến</span><strong>{money(data.total)}</strong></div>
             {data.unavailable_product_ids?.length ? <p className="form-help">Tổng dự kiến chỉ tính các mẫu vòng còn trong danh mục.</p> : null}
             <p className="form-help">Áp dụng một mức giảm cao nhất đang hiệu lực, theo tổng số vòng. Giá được tính lại từ hệ thống mỗi lần cập nhật.</p>
-            {!user ? <a className="button guest-cart-login" href="#/login?next=cart"><Icon name="users" size={18} />Đăng nhập để lưu giỏ hàng</a> : null}
-            <p className="checkout-note">Giỏ hàng chưa tạo đơn hoặc thanh toán. Chức năng đặt hàng sẽ được bổ sung ở bước tiếp theo.</p>
+            <a className="button guest-cart-login" href={user ? '#/checkout' : '#/login?next=checkout'} aria-disabled={Boolean(data.unavailable_product_ids?.length || guestPending || busy || loading)} onClick={(event) => { if (data.unavailable_product_ids?.length || guestPending || busy || loading) event.preventDefault() }}>Mua ngay<Icon name="arrow" size={18} /></a>
+            <p className="checkout-note">{data.unavailable_product_ids?.length ? 'Gỡ các mẫu vòng không còn trong danh mục trước khi đặt hàng.' : user ? 'Kiểm tra địa chỉ nhận hàng và phương thức thanh toán ở bước tiếp theo.' : 'Đăng nhập để lưu giỏ và tiếp tục chọn địa chỉ nhận hàng.'}</p>
           </aside>
         </div>
       ) : !error ? <section className="panel"><Empty title="Giỏ hàng đang trống" action={<a className="button" href="#/home?section=products">Chọn vòng tay</a>}>Khám phá các mẫu vòng và thêm sản phẩm bạn muốn lưu.</Empty></section> : null}

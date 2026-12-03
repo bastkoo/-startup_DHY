@@ -181,11 +181,10 @@ def edit_address(address_id=None):
 @customer_bp.get("/account/usages")
 @require_user()
 def list_usages():
+    from app.services.usage_service import usage_json
     rows = db.session.scalars(db.select(SuDungVong).options(selectinload(SuDungVong.vong))
                               .where(SuDungVong.MaNguoiDung == g.current_user.MaNguoiDung).order_by(SuDungVong.MaSuDung))
-    return jsonify([{"id": row.MaSuDung, "wearer_name": row.TenNguoiDeo, "product_name": row.vong.TenVong,
-                     "start_date": row.NgayBatDau.isoformat() if row.NgayBatDau else None,
-                     "end_date": row.NgayHetHan.isoformat() if row.NgayHetHan else None} for row in rows])
+    return jsonify([usage_json(row) for row in rows])
 
 
 @customer_bp.put("/account/usages/<int:usage_id>")

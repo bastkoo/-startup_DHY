@@ -13,6 +13,8 @@ class ChiTietHoaDon(db.Model):
     SoLuong = db.Column(db.Integer, nullable=False)
     DonGia = db.Column(db.BigInteger, nullable=False)
     ThanhTien = db.Column(db.BigInteger, nullable=False)
+    TenVong = db.Column(db.String(255))
+    AnhVong = db.Column(db.Text)
 
     hoa_don = db.relationship("HoaDonMuaVong", back_populates="chi_tiet")
     vong = db.relationship("Vong", back_populates="chi_tiet")

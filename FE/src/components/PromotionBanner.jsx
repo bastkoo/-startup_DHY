@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Icon from './Icon'
 import { date, number } from '../format'
 import '../styles/promotion.css'
 
 export default function PromotionBanner({ programs }) {
   const bannerRef = useRef(null)
+  const [paused, setPaused] = useState(false)
   const offers = (programs || []).filter((program) => program.active && program.tiers?.length)
   const tiers = offers.flatMap((program) => program.tiers)
   const hasOffers = tiers.length > 0
@@ -26,13 +27,12 @@ export default function PromotionBanner({ programs }) {
   const best = [...tiers].sort((a, b) => b.percent - a.percent || a.min_quantity - b.min_quantity)[0]
 
   return (
-    <section ref={bannerRef} className="offer-banner" aria-labelledby="offer-heading">
+    <section ref={bannerRef} className="offer-banner" data-motion-paused={paused || undefined} aria-labelledby="offer-heading">
       <div className="offer-highlight">
-        <h3 id="offer-heading">Thêm vòng, thêm ưu đãi</h3>
+        <div className="offer-heading-row"><h3 id="offer-heading">Thêm vòng, thêm ưu đãi</h3><button className="offer-motion-toggle" type="button" onClick={() => setPaused(!paused)} aria-label={paused ? 'Tiếp tục hiệu ứng' : 'Tạm dừng hiệu ứng'} title={paused ? 'Tiếp tục hiệu ứng' : 'Tạm dừng hiệu ứng'}><Icon name={paused ? 'play' : 'pause'} size={16} /></button></div>
         <p className="offer-maximum">Giảm đến <strong>{number(best.percent)}<span>%</span></strong></p>
         <p className="offer-threshold">Khi mua từ <strong>{number(best.min_quantity)} vòng</strong></p>
         <a className="offer-cart-link" href="#/cart">Xem giỏ hàng<Icon name="arrow" size={18} /></a>
-        <p className="offer-auto-note"><Icon name="check" size={16} />Tự áp dụng trong giỏ, không cần mã</p>
       </div>
 
       <div className="offer-programs" tabIndex={0} role="region" aria-label="Các chương trình giảm giá đang áp dụng">

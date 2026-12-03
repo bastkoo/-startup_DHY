@@ -1,0 +1,17 @@
+.usage-alerts { max-width: var(--content-max); margin: 20px auto; padding-inline: 24px; }
+.usage-alerts > div { display: grid; gap: 12px; }
+.usage-alert { display: flex; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid var(--color-danger); border-radius: var(--radius-md); background: var(--color-danger-soft); color: var(--color-danger); }
+.usage-alert > svg { flex: 0 0 auto; margin-top: 3px; }
+.usage-alert > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.usage-alert strong { font-size: 14px; }
+.usage-alert p { margin-block: 4px 8px; font-size: 13px; color: inherit; }
+.usage-alert a { color: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.usage-alert .icon-button { flex: 0 0 auto; color: inherit; min-width: 44px; min-height: 44px; }
+.usage-alert-error { color: var(--color-muted); font-size: 14px; }
+.wearer-summary .usage-countdown { margin-top: 12px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.usage-countdown span { display: block; margin-top: 6px; font-size: 13px; }
+@media (max-width: 767px) {
+  .usage-alerts { padding-inline: 16px; margin-block: 16px; }
+  .usage-alert { padding: 12px; gap: 8px; }
+  .usage-alert > svg { display: none; }
+}

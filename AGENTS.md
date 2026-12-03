@@ -63,4 +63,5 @@
 - Kiểm tra luồng API, phân quyền, lỗi dữ liệu và các trạng thái giao diện liên quan.
 - Kiểm tra responsive và accessibility bằng công cụ sẵn có; không tuyên bố đã kiểm tra trực quan nếu chưa thực hiện.
 - Không báo thành công khi build hoặc test thất bại; nêu rõ blocker và cách tái hiện.
+- Với thay đổi backend/CSDL, ngoài pytest cần kiểm tra HTTP trên backend đang chạy qua health/ready và các API liên quan bằng scripts/check_live_api.py. Không coi health 200 hoặc SQLite test đạt là bằng chứng kết nối Neon hoạt động; nếu chưa xác minh được phải ghi rõ giới hạn.
 - Không commit hoặc push Git nếu người dùng chưa yêu cầu.

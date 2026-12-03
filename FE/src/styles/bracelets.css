@@ -1,0 +1,150 @@
+.bracelet-manager { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 36px; align-items: start; }
+.bracelet-selector { position: sticky; top: 120px; }
+.bracelet-selector h2 { font-size: 18px; }
+.bracelet-selector > p { margin: 6px 0 20px; color: var(--color-muted); font-size: 14px; }
+.bracelet-selector > div { display: grid; gap: 10px; }
+.bracelet-choice { width: 100%; display: flex; text-align: left; gap: 12px; padding: 16px; background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); color: var(--color-text); transition: background 180ms, border-color 180ms; }
+.bracelet-choice.selected { background: var(--color-green-soft); border-color: var(--color-primary-strong); }
+.bracelet-choice:hover { border-color: var(--color-primary-strong); }
+.bracelet-choice-symbol { flex: 0 0 auto; color: var(--color-primary-strong); }
+.bracelet-choice > span:last-child { min-width: 0; display: grid; gap: 6px; overflow-wrap: anywhere; }
+.bracelet-choice strong { font-size: 15px; line-height: 1.5; }
+.bracelet-choice span span, .bracelet-choice small { font-size: 13px; }
+.bracelet-choice span span { color: var(--color-muted); }
+.bracelet-workspace { min-width: 0; }
+.bracelet-page > .bracelet-workspace { max-width: 880px; margin-inline: auto; }
+.wearer-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.wearer-card { display: flex; flex-direction: column; background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
+.wearer-card-config { flex: 1; display: block; padding: 24px; color: var(--color-text); text-decoration: none; transition: background 180ms; }
+.wearer-card-config:hover { background: var(--color-mint-cream); }
+div.wearer-card-config:hover { background: transparent; }
+.expired-usage { padding: 32px; max-width: 700px; margin-inline: auto; }
+.expired-usage > svg { color: var(--color-danger); }
+.expired-usage h2 { margin-block: 16px; font-size: 23px; }
+.expired-usage p { color: var(--color-muted); margin-bottom: 24px; }
+.renewal-confirm-panel form > .renewal-consent { max-width: none; margin-bottom: 24px; font-size: 14px; line-height: 1.7; align-items: flex-start; }
+.renewal-consent input { flex-shrink: 0; margin-top: 5px; }
+.wearer-card-config:focus-visible { outline-offset: -4px; }
+.wearer-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--color-primary-strong); margin-bottom: 24px; }
+.wearer-card-top > svg:last-child { color: var(--color-muted); }
+.wearer-card h2 { font-size: 21px; line-height: 1.5; overflow-wrap: anywhere; }
+.wearer-card p { font-size: 14px; margin-top: 12px; font-variant-numeric: tabular-nums; }
+.wearer-renew-button { margin: 0 24px 24px; }
+.renewal-checkout, .renewal-payment > .renewal-confirm-panel { max-width: 760px; margin-inline: auto; }
+.renewal-confirm-panel { padding: 28px; }
+.renewal-confirm-panel > h2 { margin-block: 16px 8px; font-size: 24px; }
+.renewal-confirm-panel > p { margin-bottom: 24px; color: var(--color-muted); }
+.renewal-confirm-panel form > label { max-width: 260px; }
+.renewal-facts { margin-block: 24px; }
+.renewal-facts > div { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-block: 16px; border-bottom: 1px solid var(--color-border); }
+.renewal-facts dt { color: var(--color-muted); font-size: 14px; }
+.renewal-facts dd { margin: 0; font-size: 15px; font-weight: 600; text-align: right; }
+.renewal-facts .renewal-total dd { font-size: 24px; color: var(--color-primary-strong); }
+.renewal-hint { color: var(--color-muted); font-size: 14px; line-height: 1.7; margin-bottom: 24px; }
+.renewal-qr-pending { background: var(--color-cream); padding: 24px; border-radius: var(--radius-md); }
+.renewal-qr-pending > svg { color: var(--color-muted); }
+.renewal-qr-pending h3 { margin-block: 12px; }
+.renewal-qr-pending p { font-size: 14px; color: var(--color-muted); line-height: 1.7; }
+.renewal-history { padding-block: 32px; }
+.renewal-history h2 { font-size: 21px; margin-bottom: 20px; }
+.renewal-history-list > a { display: flex; gap: 24px; justify-content: space-between; padding-block: 20px; border-bottom: 1px solid var(--color-border); color: var(--color-text); }
+.renewal-history-list > a:hover { color: var(--color-primary-strong); }
+.renewal-history-list span { display: block; font-size: 14px; color: var(--color-muted); margin-top: 8px; }
+@media (max-width: 600px) { .renewal-confirm-panel { padding: 20px 16px; } .renewal-facts > div { gap: 16px; } .renewal-facts dd { font-size: 14px; } .renewal-facts dt { max-width: 45%; } }
+@media (max-width: 1024px) { .wearer-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .wearer-card-grid { grid-template-columns: 1fr; gap: 16px; } }
+.bracelet-overview { padding: 28px; background: var(--color-mint-cream); border-radius: var(--radius-lg); }
+.bracelet-overview-title { display: flex; gap: 16px; align-items: center; }
+.bracelet-overview-title > svg { color: var(--color-primary-strong); flex: 0 0 auto; }
+.bracelet-overview-title span { font-size: 14px; color: var(--color-muted); }
+.bracelet-overview h2 { font-size: 26px; margin-top: 5px; overflow-wrap: anywhere; }
+.bracelet-overview-title p { margin-top: 6px; color: var(--color-muted); }
+.bracelet-term { padding-block: 24px; }
+.bracelet-term .usage-countdown { color: var(--color-primary-strong); font-size: 18px; font-variant-numeric: tabular-nums; }
+.bracelet-term .usage-countdown.danger-text { color: var(--color-danger); }
+.bracelet-term dl { display: flex; flex-wrap: wrap; gap: 16px 40px; margin-top: 18px; }
+.bracelet-term dt { color: var(--color-muted); font-size: 13px; }
+.bracelet-term dd { margin: 5px 0 0; font-size: 15px; font-weight: 600; }
+.wearer-edit { display: flex; align-items: flex-end; gap: 12px; padding-top: 20px; border-top: 1px solid var(--color-border); }
+.wearer-edit label { flex: 1; min-width: 0; }
+.usage-sharing { padding-block: 32px; border-bottom: 1px solid var(--color-border); }
+.usage-section-heading { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 20px; }
+.usage-section-heading > svg { color: var(--color-primary-strong); flex: 0 0 auto; margin-top: 4px; }
+.usage-section-heading h2 { font-size: 21px; }
+.usage-section-heading p, .usage-sharing > p { margin-top: 8px; font-size: 14px; color: var(--color-muted); line-height: 1.7; }
+.usage-sharing .sharing-state { display: flex; gap: 8px; align-items: center; color: var(--color-text); font-weight: 600; }
+.usage-sharing form { margin-top: 20px; }
+.usage-sharing .checkbox-label { align-items: flex-start; line-height: 1.7; font-size: 14px; }
+.usage-sharing input[type=checkbox] { margin-top: 5px; flex: 0 0 auto; }
+.sharing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-block: 16px; }
+.sharing-actions .text-button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.share-link-label { margin-top: 24px; }
+.share-link-label input { font-size: 13px; color: var(--color-muted); }
+.bracelet-records { padding-top: 32px; }
+.bracelet-records .profile-sections { overflow-x: auto; margin-bottom: 24px; }
+.bracelet-records .profile-sections button { flex-shrink: 0; min-height: 44px; }
+.bracelet-records .profile-toolbar h3 { font-size: 18px; }
+.record-sharing-hint { font-size: 14px; color: var(--color-muted); margin-bottom: 20px; }
+.bracelet-record { display: flex; gap: 20px; justify-content: space-between; padding: 24px 0; border-bottom: 1px solid var(--color-border); }
+.bracelet-record > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+.bracelet-record h3 { font-size: 17px; }
+.bracelet-record p { margin-block: 8px; font-size: 14px; color: var(--color-muted); }
+.bracelet-record a { font-size: 14px; color: var(--color-primary-strong); }
+.bracelet-record .row-actions { flex: 0 0 auto; align-self: flex-start; }
+.bracelet-record .record-verification { font-size: 12px; }
+.emergency-page { min-height: 100vh; background: var(--color-background); }
+.emergency-header { background: var(--color-white); border-bottom: 1px solid var(--color-border); display: flex; gap: 16px; align-items: center; justify-content: center; padding: 8px 20px; }
+.emergency-header img { object-fit: contain; }
+.emergency-header span { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: var(--color-primary-strong); }
+.emergency-main { max-width: 620px; margin-inline: auto; padding: 24px 20px 48px; }
+.emergency-person { display: flex; gap: 16px; align-items: flex-start; background: var(--color-mint-cream); padding: 28px 24px; border-radius: var(--radius-lg); }
+.emergency-symbol { display: inline-flex; flex: 0 0 auto; color: var(--color-primary-strong); padding: 12px; background: var(--color-white); border-radius: var(--radius-md); }
+.emergency-person > div { min-width: 0; }
+.emergency-person h1 { font-size: clamp(26px, 6vw, 36px); line-height: 1.3; overflow-wrap: anywhere; }
+.emergency-person p { margin-top: 12px; font-size: 14px; line-height: 1.7; color: var(--color-muted); }
+.emergency-person .button { width: 100%; min-height: 50px; }
+.emergency-section { padding-top: 32px; scroll-margin-top: 20px; }
+.emergency-section h2 { font-size: 21px; line-height: 1.4; }
+.emergency-section-heading { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 8px; }
+.emergency-section-heading > span { display: flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 44px; height: 44px; background: var(--color-green-soft); color: var(--color-primary-strong); border-radius: var(--radius-md); }
+.emergency-section-heading > div { align-self: center; }
+.emergency-section-heading p { font-size: 13px; color: var(--color-muted); margin-top: 6px; }
+.emergency-priority { margin-top: 24px; padding: 20px; border: 1px solid var(--color-danger); background: var(--color-danger-soft); border-radius: var(--radius-lg); color: var(--color-danger); }
+.emergency-priority .emergency-section-heading > span { color: var(--color-danger); background: var(--color-white); }
+.emergency-priority .emergency-section-heading p, .emergency-priority .emergency-verification { color: inherit; }
+.emergency-health-list { list-style: none; padding: 0; margin: 0; }
+.emergency-health-list li { padding: 18px 0; display: grid; gap: 8px; overflow-wrap: anywhere; border-bottom: 1px solid var(--color-border); }
+.emergency-health-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.emergency-health-list strong { font-size: 18px; line-height: 1.5; }
+.emergency-verification { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--color-muted); }
+.emergency-source { display: flex; gap: 10px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--color-border); color: var(--color-muted); }
+.emergency-source > svg { flex-shrink: 0; margin-top: 3px; }
+.emergency-source p { font-size: 13px; line-height: 1.7; }
+.emergency-contact { display: flex; align-items: center; gap: 16px; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid var(--color-border); }
+.emergency-contact > div { min-width: 0; overflow-wrap: anywhere; }
+.emergency-contact-person { display: flex; gap: 12px; align-items: flex-start; }
+.emergency-contact-icon { flex: 0 0 auto; display: flex; color: var(--color-primary-strong); padding-top: 3px; }
+.emergency-contact-person > div { min-width: 0; }
+.emergency-contact strong { font-size: 17px; }
+.emergency-contact p { margin-block: 6px; font-size: 14px; color: var(--color-muted); }
+.emergency-contact > a { flex-shrink: 0; min-height: 48px; }
+.emergency-contact div a { color: var(--color-primary-strong); font-size: 16px; }
+.emergency-disclaimer, .emergency-empty { color: var(--color-muted); font-size: 14px; line-height: 1.7; }
+.emergency-footer { display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 24px 16px; font-size: 12px; color: var(--color-muted); border-top: 1px solid var(--color-border); }
+@media (max-width: 400px) { .emergency-main { padding-inline: 16px; } .emergency-person { padding: 20px 16px; gap: 12px; } .emergency-symbol { padding: 8px; } .emergency-contact-icon { display: none; } .emergency-contact { gap: 12px; } .emergency-contact > a { padding-inline: 12px; } }
+@media (max-width: 1024px) { .bracelet-manager { grid-template-columns: 220px minmax(0, 1fr); gap: 24px; } .bracelet-choice { padding: 12px; } .bracelet-choice-symbol { display: none; } }
+@media (max-width: 767px) {
+  .bracelet-manager { grid-template-columns: 1fr; gap: 24px; }
+  .bracelet-selector { position: static; }
+  .bracelet-selector > div { display: flex; overflow-x: auto; padding-bottom: 8px; }
+  .bracelet-choice { width: 240px; flex: 0 0 240px; }
+  .bracelet-overview { padding: 20px; }
+  .bracelet-overview h2 { font-size: 23px; }
+  .bracelet-term .usage-countdown { font-size: 16px; }
+  .wearer-edit { flex-wrap: wrap; }
+  .wearer-edit label { flex-basis: 100%; }
+  .sharing-actions .button { width: 100%; }
+  .bracelet-record { gap: 12px; }
+  .bracelet-records .profile-toolbar { gap: 16px; }
+}
+

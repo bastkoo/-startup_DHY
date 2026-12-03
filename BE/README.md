@@ -1,5 +1,7 @@
 # Backend quản lý vòng
 
+Kiểm tra kết nối thực trước bàn giao: [readiness và smoke test HTTP](../docs/database-availability.md). Duyệt nhóm máu/bệnh/thuốc: [hướng dẫn](../docs/medical-reviews-and-help.md).
+
 ## Chạy ứng dụng
 
 Từ thư mục `BE`, dùng Python trong môi trường ảo:
